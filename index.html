@@ -343,7 +343,7 @@ function sceneAll(){
       return `<span class="crew" style="left:${pctX(x,VB)};top:${pctY(y,VB)};z-index:${y}">${pole}${unit(c,st,h,i)}</span>`}).join('');
     const xs=pos.map(p=>p[0]), ly=Math.max(...pos.map(p=>p[1]));
     const lx=pos.length>1&&pos[0][1]===pos[1][1]?(xs[0]+xs[1])/2:xs[0];
-    return ks+`<button class="lab" data-go="${r}" style="left:${pctX(lx,VB)};top:${pctY(ly+6,VB)};transform:translate(-50%,0);z-index:2000">${r.replace('권','')}<span class="${s.rate>=1.25?'fire':s.rate>=1?'over':''}">${pct(s.rate)}</span></button>`}).join('');
+    return ks+`<button class="lab" data-go="${r}" style="left:${pctX(lx,VB)};top:${pctY(ly+6,VB)};transform:translate(-50%,0);z-index:2000">${r.replace('권','')}<span class="${s.rate>=1.25?'fire':s.rate>=1?'over':''}">${pct(s.rate)} 달성</span></button>`}).join('');
   return `<div class="scene">
 <div class="bubble">${FINAL?`최종 <em>${fmt(total)}곳</em> 뿌셨어요!`:`1,203곳까지 <em>${fmt(Math.max(0,1203-total))}곳!</em>`}</div>
 <div class="map" style="left:-3%;width:106%;top:104px;aspect-ratio:${VB[2]}/${VB[3]}"><svg viewBox="${VB.join(' ')}" aria-label="서울 5권역 지도">${DEFS}${REG.map((r,i)=>blk(r,i)).join('')}</svg>
