@@ -424,7 +424,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-c
 async function sendCheer(to,emo,nm){let r=null;
  try{const res=await fetch(API+'?action=cheer',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({to,emo,name:nm,cid:CID})});r=await res.json()}catch(e){}
  sending=false;
- if(!r||(!r.ok&&!['capped','limit'].includes(r.err))){sheetFor=null;renderOverlay();toast(r&&r.err==='closed'?'챌린지가 끝나 응원을 보낼 수 없어요':'응원을 보내지 못했어요. 잠시 후 다시 해 주세요');return}
+ if(!r||(!r.ok&&!['capped','limit'].includes(r.err))){if(!(r&&r.err==='name'))sheetFor=null;renderOverlay();toast(({closed:'챌린지가 끝나 응원을 보낼 수 없어요',name:'이름에는 링크·숫자·일부 단어를 쓸 수 없어요',busy:'지금 응원이 몰려 있어요. 잠시 후 다시 해 주세요'})[r&&r.err]||'응원을 보내지 못했어요. 잠시 후 다시 해 주세요');return}
  if(r.err==='limit'){SENT[to]=3;saveSent();renderOverlay();render(true);return}
  if(r.err==='capped'){result='capped';renderOverlay();return}
  SENT[to]=3-(r.left??0);saveSent();result='done';renderOverlay();render(true);
