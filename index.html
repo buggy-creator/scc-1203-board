@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1203 챌린지 현황판</title>
+<meta name="description" content="1203 챌린지 목표 달성 현황판 — 함께 1,203곳 뿌수기">
+<meta property="og:title" content="1203 챌린지 현황판"><meta property="og:description" content="함께 1,203곳 뿌수기, 지금 몇 곳까지 왔을까요?">
+<meta name="theme-color" content="#dff3ff">
+<link rel="icon" href="kong3d_bodyR.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<style>
+/* 레이아웃: 왼쪽 폰(첫 화면 = 지도 장면 가득, 스크롤하면 흰 카드들) + 오른쪽 메모. 토스 만보기식: 회색 바탕·흰 카드·그림자 없음·파랑은 행동에만 */
+:root{
+  --page:#e9edf2; --bg:#f2f4f6; --card:#ffffff; --fg:#191f28; --sub:#4e5968; --muted:#8b95a1; --line:#e5e8eb;
+  --blue:#0e64d3; --blue-weak:#e8f1fd; --over:#ff8a3d; --gold:#ffc342; --silver:#c3ccd6; --bronze:#e0a272;
+  --sky1:#dff3ff; --sky2:#c9f0e4; --land:#8fdcc0; --land-top:#b4ecd6; --land-side:#5cbf9d; --land-off:#dfe5ea; --land-off-side:#c3ccd6;
+  --kong:#ffcc3d; --kong-shade:#f0a920;
+  --note:#fff6d6; --note-fg:#5b4a00;
+  --f:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0b0e12; --bg:#101418; --card:#1b2027; --fg:#eef1f4; --sub:#b0b8c1; --muted:#8b95a1; --line:#2c333d;
+  --blue:#5a9cff; --blue-weak:#17263b; --sky1:#18324a; --sky2:#173a37; --land:#3f9c80; --land-top:#5ab497; --land-side:#2a6f5a;
+  --land-off:#39424d; --land-off-side:#2a3139; --note:#3a3214; --note-fg:#f3e3a3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#0b0e12; --bg:#101418; --card:#1b2027; --fg:#eef1f4; --sub:#b0b8c1; --muted:#8b95a1; --line:#2c333d;
+  --blue:#5a9cff; --blue-weak:#17263b; --sky1:#18324a; --sky2:#173a37; --land:#3f9c80; --land-top:#5ab497; --land-side:#2a6f5a;
+  --land-off:#39424d; --land-off-side:#2a3139; --note:#3a3214; --note-fg:#f3e3a3; color-scheme:dark}
+html,body{margin:0}body{background:var(--page);color:var(--fg);font-family:var(--f);font-size:15px;line-height:1.5;letter-spacing:-.02em}
+.wrap{max-width:1060px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top h1{font-size:20px;margin:0 0 4px;text-wrap:balance}
+.top p{margin:0;color:var(--sub);font-size:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 20px}
+.steps span{padding:4px 10px;border-radius:999px;background:var(--card);color:var(--muted);font-size:12px}
+.steps span.on{background:var(--blue);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.viewtoggle{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.viewtoggle button{font:inherit;font-size:13px;padding:7px 14px;border-radius:12px;border:0;background:var(--card);color:var(--sub);cursor:pointer}
+.viewtoggle button[aria-pressed="true"]{background:var(--fg);color:var(--card);font-weight:700}
+.phone{position:relative;background:var(--bg);overflow:hidden;max-width:480px;width:100%;margin:0 auto;height:100vh;height:100dvh}
+.scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* 상단 */
+.appbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sky1) 92%,transparent);backdrop-filter:blur(8px);padding:14px 16px 8px}
+.appbar .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.appbar b{font-size:17px;font-weight:800}
+.chips{display:flex;gap:6px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--sub)}
+:root[data-theme="dark"] .chip{background:rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip{background:rgba(0,0,0,.3)}}
+.chip.d{color:var(--blue)}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--fg);color:var(--card)}
+
+/* 블록 1 장면: 실제 서울 5권역 블록 지도 */
+.map{position:absolute}
+.map.reg svg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%)}
+.map svg{display:block;width:100%;height:100%;overflow:visible}
+.blk{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;animation:blkrise .8s var(--spring) both;transition:transform .25s var(--spring)}
+.blk .side{fill:var(--land-side)}
+.blk .top{fill:var(--land);stroke:var(--land-top);stroke-width:5;stroke-linejoin:round}
+.blk.off .side{fill:var(--land-off-side)}.blk.off .top{fill:var(--land-off);stroke:#f3f5f7}
+/* 달성률 단계: <50% 회색 → <100% 연초록 → ≥100% 초록(기본) → ≥125% 불타는 빨강 */
+.blk.lv1 .top{fill:#d3dbe0;stroke:#eef2f4}.blk.lv1 .side{fill:#aeb9c1}
+.blk.lv2 .top{fill:#bfe6d3;stroke:#e1f5eb}.blk.lv2 .side{fill:#8fc4ab}
+.blk.lv4 .top{fill:url(#fire);stroke:#ffc7a8;animation:flame 1.2s ease-in-out infinite alternate}.blk.lv4 .side{fill:#b8321c}
+.blk.lv4{filter:drop-shadow(0 0 10px rgba(255,80,30,.55))}
+@keyframes flame{from{stroke:#ffc7a8;stroke-width:5}to{stroke:#ffe08a;stroke-width:9}}
+.ov .lab span.fire{color:#e0321b}
+.blk:hover,.blk:focus-visible{transform:translateY(-6px);outline:none}
+.blk:focus-visible .top{stroke:var(--blue)}
+.ctx .top{fill:var(--land-off);stroke:none;opacity:.7}.ctx .side{fill:var(--land-off-side);opacity:.7}
+.gul{fill:none;stroke:#fff;stroke-width:3;stroke-opacity:.55;stroke-dasharray:2 7;stroke-linecap:round}
+.ov{position:absolute;inset:0;pointer-events:none}
+.ov .lab{position:absolute;transform:translate(-50%,-10%);pointer-events:auto;cursor:pointer;border:0;font:inherit;background:var(--card);color:var(--fg);border-radius:12px;padding:3px 9px;font-size:12px;font-weight:800;white-space:nowrap;line-height:1.35;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.ov .lab span{color:var(--blue);margin-left:3px}.ov .lab span.over{color:#d9620f}
+.crew{position:absolute;transform:translate(-36%,-100%);display:flex;align-items:flex-end;pointer-events:none}
+.crew .unit{margin-right:0!important}
+.crew .flagpole{position:relative;bottom:0;margin-right:2px}
+@keyframes blkrise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+/* 3D 콩알이 (2-2) */
+.unit{position:relative;flex:0 0 auto}
+.bodyw{position:relative;display:block;height:100%}
+.ch{display:block;height:100%;width:auto;position:relative;z-index:2;filter:drop-shadow(0 3px 2px rgba(30,60,50,.2))}
+.hammer,.hflag{position:absolute;z-index:1;pointer-events:none;transform-origin:50% 92%}
+.hammer svg,.hflag svg,.stairs svg,.flagpole svg{display:block;width:100%;height:100%}
+.stairs{position:absolute;z-index:1;bottom:0;pointer-events:none;transform-origin:50% 100%}
+.stairs .crack{opacity:0}
+.chp{position:absolute;z-index:5;pointer-events:none;width:1px;height:1px}
+.chp i{position:absolute;left:0;top:0;width:4px;height:4px;border-radius:1px;background:#c3cbd4;opacity:0}
+.s-sleep .ch{filter:grayscale(1) opacity(.55);animation:breathe 3s ease-in-out infinite;transform-origin:50% 100%}
+.s-sway .bodyw{animation:ksway 1.8s ease-in-out infinite;transform-origin:50% 100%}
+.s-sway .hammer{animation:wobble 1.8s ease-in-out infinite}
+.s-mid .hammer{animation:strike 1.3s cubic-bezier(.5,0,.5,1) infinite}
+.s-mid .bodyw{animation:squash 1.3s ease-in-out infinite;transform-origin:50% 100%}
+.s-mid .stairs{animation:shake 1.3s linear infinite}.s-mid .crack{animation:crack 1.3s linear infinite}
+.s-mid .chp i{animation:chip 1.3s ease-out infinite}.s-mid .chp i:nth-child(n+3){display:none}
+.s-fast .hammer{animation:strike .55s cubic-bezier(.5,0,.5,1) infinite}
+.s-fast .bodyw{animation:squash .55s ease-in-out infinite;transform-origin:50% 100%}
+.s-fast .stairs{animation:shake .55s linear infinite}.s-fast .crack{animation:crack .55s linear infinite}
+.s-fast .chp i{animation:chip .55s ease-out infinite}
+.s-hop .bodyw{animation:hop 1s cubic-bezier(.34,1.56,.64,1) infinite;transform-origin:50% 100%}
+.s-hop.chair .bodyw{animation:rock 1s ease-in-out infinite;transform-origin:50% 100%}
+.chp i:nth-child(1){--dx:9px;--dy:-15px}.chp i:nth-child(2){--dx:-8px;--dy:-13px}.chp i:nth-child(3){--dx:14px;--dy:-6px}.chp i:nth-child(4){--dx:3px;--dy:-21px}
+@keyframes strike{0%{transform:rotate(-40deg)}50%{transform:rotate(-58deg)}68%{transform:rotate(var(--hit))}76%{transform:rotate(calc(var(--hit) - 14deg))}100%{transform:rotate(-40deg)}}
+@keyframes squash{0%,62%,100%{transform:none}70%{transform:scale(1.05,.93)}80%{transform:scale(.98,1.03)}}
+@keyframes shake{0%,66%,100%{transform:none}70%{transform:translateX(1px) scaleY(.96)}75%{transform:translateX(-1px)}}
+@keyframes crack{0%,66%{opacity:0}70%,88%{opacity:1}100%{opacity:0}}
+@keyframes chip{0%,66%{opacity:0;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(160deg)}}
+@keyframes ksway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes wobble{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-4deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.05,.95)}40%{transform:translateY(-22%) scale(.96,1.05)}70%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes rock{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) translateY(-3%)}75%{transform:rotate(4deg)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.96)}}
+/* 블록 1 장면 */
+.scene{position:relative;height:580px;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 100%);overflow:hidden}
+.scene .lbl{position:absolute;left:16px;top:8px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.bubble{position:absolute;z-index:3;left:50%;top:36px;transform:translateX(-50%);background:var(--card);color:var(--fg);font-weight:800;font-size:15px;padding:10px 16px;border-radius:16px;white-space:nowrap;animation:pop .7s var(--spring) both .35s}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--card)}
+.bubble em{font-style:normal;color:var(--blue)}
+.island{position:absolute;border:0;padding:0;cursor:pointer;background:none;font:inherit;color:var(--fg);animation:rise .8s var(--spring) both}
+.island .slab{position:relative;display:block;width:100%;height:100%;border-radius:42% 48% 44% 50%/50% 46% 54% 50%;background:radial-gradient(120% 90% at 35% 25%,var(--land-top),var(--land) 60%);box-shadow:0 10px 0 var(--land-side),0 22px 26px rgba(20,60,50,.18)}
+.island.off .slab{background:radial-gradient(120% 90% at 35% 25%,#f3f5f7,var(--land-off) 65%);box-shadow:0 10px 0 var(--land-off-side),0 22px 26px rgba(20,30,40,.12)}
+.island .name{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);text-align:center;white-space:nowrap;line-height:1.2}
+.island .name b{display:block;font-size:13px;font-weight:800}
+.island .name span{font-size:20px;font-weight:900;letter-spacing:-.03em}
+.island .name span.over{color:#d9620f}
+.island .kongs{position:absolute;left:50%;top:-14px;transform:translateX(-50%);display:flex;gap:2px}
+.kong{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8 0,var(--kong) 45%,var(--kong-shade) 100%);position:relative;animation:bob 1.2s ease-in-out infinite}
+.kong::before,.kong::after{content:"";position:absolute;top:8px;width:3px;height:4px;border-radius:2px;background:#2a2a2a}
+.kong::before{left:7px}.kong::after{left:12px}
+.kong.fast{animation-duration:.45s}.kong.mid{animation-duration:.8s}.kong.slow{animation:sway 1.6s ease-in-out infinite}
+.flag{position:absolute;left:62%;top:-34px;width:3px;height:30px;background:#9aa4ae;border-radius:2px}
+.flag::after{content:"";position:absolute;left:3px;top:0;border-left:16px solid #ff5a4f;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.scene .hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;font-weight:700;color:var(--sub)}
+.scene .hint i{display:block;margin:4px auto 0;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.7);font-style:normal;line-height:22px;animation:nudge 1.6s ease-in-out infinite}
+.ph{position:absolute;right:14px;bottom:52px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.6);padding:3px 8px;border-radius:8px}
+/* 권역 장면: 역 핀 */
+.pinwrap{position:absolute;animation:rise .7s var(--spring) both}
+.pin{display:flex;flex-direction:column;align-items:center;gap:2px}
+.dot2{position:absolute;width:16px;height:16px;margin:-20px 0 0 -8px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--blue);border:3px solid #fff;animation:fade .4s both}
+.dot2.done{background:var(--over)}
+.tag2b{position:absolute;background:var(--card);border-radius:10px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap;color:var(--fg);line-height:18px;animation:fade .4s both}
+.tag2b small{color:var(--muted);font-weight:500}
+.pinwrap .pin{transform:translate(-50%,-8px)}
+.pinwrap.up .pin{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 8px))}
+.pin .dot{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--blue);border:3px solid #fff}
+.pin .dot.done{background:var(--over)}
+.pin .tag{background:var(--card);border-radius:10px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap;color:var(--fg)}
+.pin .tag small{color:var(--muted);font-weight:500}
+
+/* 블록 2 카드 */
+.cards{position:relative;margin-top:-28px;background:var(--bg);border-radius:28px 28px 0 0;padding:16px 12px 24px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:24px;padding:20px 18px;animation:up .6s var(--spring) both}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+.card h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.big{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.big b{font-size:48px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.big span{font-size:17px;color:var(--muted);font-weight:700}
+.gauge{height:18px;border-radius:999px;background:var(--bg);margin:14px 0 10px;overflow:hidden;position:relative}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--blue);animation:fill 1.1s var(--spring) both .3s;transform-origin:left}
+.gline{font-size:15px;color:var(--sub)}
+.gline b{color:var(--fg)}
+.meta3{display:flex;gap:8px;margin-top:14px}
+.meta3 div{flex:1;background:var(--bg);border-radius:14px;padding:10px 12px}
+.meta3 small{display:block;font-size:12px;color:var(--muted)}
+.meta3 b{font-size:17px;font-weight:800}
+.say{margin-top:12px;font-size:14px;color:var(--sub)}
+/* 랭킹 */
+.row{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:12px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row.k{grid-template-columns:92px 1fr auto}
+.kava{position:relative;display:flex;align-items:flex-end;height:58px;width:92px}
+.kava .unit{margin-right:0!important}
+.kava .flagpole{position:relative;bottom:0}
+.kava .medal{left:-2px;right:auto;bottom:-2px;z-index:6}
+.ava{position:relative;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8 0,var(--kong) 45%,var(--kong-shade) 100%)}
+.ava::before,.ava::after{content:"";position:absolute;top:15px;width:4px;height:6px;border-radius:2px;background:#2a2a2a}
+.ava::before{left:13px}.ava::after{left:21px}
+.medal{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:900;display:grid;place-items:center;color:#fff;border:2px solid var(--card)}
+.m1{background:var(--gold)}.m2{background:var(--silver)}.m3{background:var(--bronze)}
+.rk{font-size:12px;font-weight:800;color:var(--muted);margin-right:4px}
+.who{min-width:0}
+.who .nm{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.who .st{font-size:13px;color:var(--muted);font-weight:500}
+.tag2{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--blue-weak);color:var(--blue)}
+.tag2.o{background:#fff0e5;color:#d9620f}
+:root[data-theme="dark"] .tag2.o{background:#3a2615}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag2.o{background:#3a2615}}
+.mini{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mini .gauge{flex:1;height:8px;margin:0}
+.mini .gauge i.o{left:auto;right:0;background:var(--over)}
+.mini small{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.cnt{text-align:right}
+.cnt b{display:block;font-size:22px;font-weight:900;line-height:1}
+.cnt small{font-size:11px;color:var(--muted)}
+.cheer{margin-top:6px;font:inherit;font-size:12px;font-weight:800;padding:5px 10px;border-radius:10px;border:0;background:var(--blue-weak);color:var(--blue);cursor:pointer;transition:transform .2s var(--spring)}
+.cheer:active{transform:scale(.92)}
+.more{width:100%;font:inherit;font-size:15px;font-weight:800;margin-top:8px;padding:13px;border-radius:14px;border:0;background:var(--bg);color:var(--sub);cursor:pointer}
+.cta{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-size:16px;font-weight:800;padding:16px;border-radius:16px}
+.back{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--sub);cursor:pointer;padding:0}
+
+/* 2-4 */
+.ava3{position:relative;width:44px;height:44px;display:flex;align-items:flex-end;justify-content:center}
+.ava3 img{height:40px;width:auto;filter:drop-shadow(0 2px 2px rgba(30,60,50,.2))}
+.ava3 .medal{left:-4px;right:auto;bottom:-4px}
+.row{grid-template-columns:44px 1fr auto}
+.cheer.sent{background:var(--bg);color:var(--muted)}
+.fresh{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.sheet .left{display:inline-block;margin-left:4px;font-weight:800;color:var(--blue)}
+.go[disabled]{opacity:.6;cursor:default}
+.emo-fly{position:absolute;left:50%;top:-30px;font-size:38px;transform:translateX(-50%);animation:fly .9s var(--spring) both .15s}
+@keyframes fly{0%{transform:translate(-50%,-50px) scale(.4);opacity:0}60%{opacity:1}100%{transform:translate(-50%,6px) scale(1);opacity:1}}
+.done .go{font:inherit;font-size:16px;font-weight:800;border:0;border-radius:16px;background:var(--blue);color:#fff;cursor:pointer}
+.done .qh{margin-top:10px;font-size:13px;color:var(--muted)}
+.done .big2{font-size:40px;line-height:1;margin-bottom:10px}
+.push{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 6px 18px rgba(20,30,50,.08)}
+.push .pt{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:4px}
+.push .pt small{margin-left:auto}
+.push .pi{width:18px;height:18px;border-radius:5px;background:#0e64d3}
+.push b{display:block;font-size:14px}.push p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+/* 응원 시트 */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:20;animation:fade .2s both}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-radius:28px 28px 0 0;padding:22px 20px 24px;animation:sheet .45s var(--spring) both}
+.sheet h4{margin:0 0 4px;font-size:20px;font-weight:800}
+.sheet p{margin:0 0 16px;color:var(--sub);font-size:14px}
+.emo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.emo button{font:inherit;border:2px solid transparent;background:var(--bg);border-radius:18px;padding:12px 4px 8px;cursor:pointer;color:var(--fg);transition:transform .25s var(--spring)}
+.emo button span{display:block;font-size:30px;line-height:1.1}
+.emo button small{font-size:12px;font-weight:700;color:var(--sub)}
+.emo button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-weak);transform:scale(1.04)}
+.sheet label{font-size:13px;font-weight:700;color:var(--sub)}
+.sheet input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:13px 14px;border-radius:14px;border:0;background:var(--bg);color:var(--fg);margin:6px 0 16px}
+.sheet .go{width:100%;font:inherit;font-size:16px;font-weight:800;padding:16px;border-radius:16px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.done{position:absolute;inset:0;z-index:22;display:grid;place-items:center;background:color-mix(in srgb,var(--card) 92%,transparent);animation:fade .2s both}
+.done div{text-align:center}
+.env{position:relative;width:96px;height:68px;margin:0 auto 14px;border-radius:14px;background:linear-gradient(160deg,#ffffff,#e4e8ed);box-shadow:0 14px 24px rgba(20,40,80,.15);animation:pop .7s var(--spring) both}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(160deg,#f4f6f8,#d9dee4);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0}
+.heart{position:absolute;left:50%;top:-14px;width:34px;height:34px;margin-left:-17px;animation:beat .9s var(--spring) both .25s}
+.heart::before,.heart::after{content:"";position:absolute;top:0;width:20px;height:30px;border-radius:20px 20px 0 0;background:#ff5f86}
+.heart::before{left:17px;transform:rotate(-45deg);transform-origin:0 100%}
+.heart::after{left:-3px;transform:rotate(45deg);transform-origin:100% 100%}
+.done b{font-size:20px;font-weight:800}
+.done p{margin:4px 0 0;color:var(--sub);font-size:14px}
+
+@keyframes rise{from{transform:translateY(30px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.env{animation-name:pop2}@keyframes pop2{from{transform:scale(.5) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes beat{0%{transform:translateY(20px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 메모 */
+.notes{display:flex;flex-direction:column;gap:10px;min-width:0}
+.notes h2{font-size:16px;margin:0 0 2px}
+.note{background:var(--note);color:var(--note-fg);border-radius:14px;padding:12px 14px}
+.note b{display:block;margin-bottom:2px}
+.note p{margin:0;font-size:14px}
+.note .q{margin-top:6px;font-weight:700}
+.legend{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.load{display:grid;place-items:center;height:100%;color:var(--muted);font-size:14px;text-align:center;padding:24px}
+.toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:30;background:var(--fg);color:var(--card);font-size:14px;font-weight:700;padding:10px 16px;border-radius:12px;white-space:nowrap;animation:fade .2s both}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:4px 0 8px}
+</style>
+</head><body>
+<div class="phone"><div class="scroll" id="scroll"></div><div id="overlay"></div></div>
+<script>
+const REG=['도심권','동북권','서북권','서남권','동남권'];
+const GEO={"W":1000,"H":823,"regions":{"도심권":{"d":"M435 516 L440 522 L449 543 L464 555 L479 562 L512 564 L520 559 L537 561 L566 542 L576 528 L601 502 L594 496 L580 493 L575 480 L579 459 L595 443 L599 433 L611 426 L615 416 L611 409 L610 377 L602 375 L596 367 L585 371 L578 369 L572 362 L570 350 L562 343 L559 336 L539 338 L526 334 L514 323 L512 307 L525 299 L521 284 L523 265 L515 258 L506 233 L506 225 L496 216 L490 221 L469 226 L463 235 L454 237 L449 253 L452 269 L450 278 L456 284 L456 303 L465 309 L465 320 L469 331 L466 349 L470 360 L460 370 L488 405 L495 420 L492 426 L480 434 L480 462 L451 502 L437 507 L435 516Z","label":[522,502],"bbox":[427,208,626,571]},"동북권":{"d":"M512 211 L519 217 L519 229 L527 251 L537 262 L535 284 L539 303 L526 316 L533 322 L542 325 L552 322 L567 323 L582 342 L586 356 L602 353 L610 363 L618 364 L624 371 L625 404 L631 410 L631 419 L622 436 L610 442 L607 451 L591 468 L590 482 L600 484 L612 492 L619 487 L636 484 L670 501 L679 500 L700 513 L737 529 L762 527 L793 518 L823 461 L827 446 L827 434 L805 433 L798 426 L802 395 L796 385 L800 369 L799 355 L804 348 L817 346 L826 323 L834 318 L827 306 L837 285 L834 279 L834 255 L826 250 L811 249 L803 238 L808 221 L821 209 L823 187 L816 177 L784 173 L776 157 L779 147 L772 144 L768 139 L770 130 L785 120 L780 106 L784 90 L775 67 L783 43 L765 39 L754 22 L749 22 L731 28 L719 42 L709 45 L695 43 L683 48 L677 43 L674 33 L668 33 L660 28 L649 34 L636 35 L630 29 L625 12 L614 12 L605 7 L590 23 L590 44 L587 54 L561 59 L551 69 L555 88 L551 111 L538 119 L531 131 L520 139 L530 154 L533 166 L530 174 L535 188 L530 201 L512 211Z","label":[667,236],"bbox":[502,0,845,536]},"서북권":{"d":"M229 386 L229 392 L247 403 L303 450 L328 468 L340 474 L408 491 L423 505 L427 496 L442 492 L466 456 L464 442 L465 427 L479 417 L445 372 L446 364 L454 357 L452 350 L455 333 L451 317 L442 306 L443 290 L435 281 L438 269 L435 251 L444 226 L455 223 L463 213 L486 207 L480 191 L465 177 L450 146 L442 146 L430 137 L409 159 L395 162 L376 175 L359 178 L355 190 L355 200 L347 209 L351 220 L346 235 L346 242 L337 254 L332 267 L334 320 L328 330 L328 340 L318 346 L302 347 L290 346 L284 339 L275 355 L269 373 L243 385 L229 386Z","label":[374,403],"bbox":[221,128,494,518]},"서남권":{"d":"M13 444 L19 453 L28 453 L38 461 L56 462 L68 470 L77 482 L89 472 L104 470 L120 478 L135 478 L141 481 L144 486 L143 500 L155 515 L159 526 L151 540 L152 549 L147 559 L149 581 L142 602 L133 616 L123 621 L142 632 L145 637 L146 647 L137 655 L138 671 L152 672 L161 669 L171 674 L186 675 L187 663 L191 657 L206 655 L211 647 L240 622 L251 622 L273 639 L274 647 L268 656 L281 686 L301 717 L297 734 L304 744 L315 749 L320 767 L327 776 L327 789 L336 799 L340 799 L353 783 L363 781 L374 764 L390 752 L396 753 L401 758 L404 767 L414 774 L422 789 L459 782 L469 778 L474 765 L496 758 L510 744 L516 733 L525 729 L526 712 L514 692 L511 679 L514 618 L517 609 L508 598 L507 577 L476 575 L456 567 L438 551 L428 529 L403 504 L336 487 L320 480 L294 461 L238 414 L219 403 L215 396 L214 388 L202 385 L128 339 L93 301 L84 311 L91 340 L80 360 L75 363 L73 376 L49 389 L47 400 L35 411 L34 424 L13 444Z","label":[382,645],"bbox":[0,292,535,807]},"동남권":{"d":"M522 573 L522 594 L532 608 L528 620 L525 677 L527 687 L540 708 L540 719 L548 716 L547 707 L551 701 L570 699 L576 704 L592 735 L600 735 L619 727 L632 706 L642 706 L650 713 L650 724 L657 738 L656 752 L660 774 L655 785 L662 788 L678 803 L681 810 L688 815 L699 811 L716 813 L724 810 L730 794 L727 786 L728 779 L740 774 L755 777 L766 766 L767 757 L777 742 L786 722 L793 720 L800 724 L805 723 L817 713 L836 720 L858 696 L869 696 L868 683 L872 677 L879 675 L892 679 L898 672 L912 669 L919 642 L934 632 L939 609 L920 602 L905 602 L893 594 L890 579 L893 567 L900 557 L904 539 L921 516 L923 501 L946 468 L952 465 L959 466 L992 460 L989 447 L990 425 L974 374 L957 375 L930 391 L857 420 L841 433 L836 467 L800 530 L764 540 L735 543 L719 538 L674 514 L666 514 L633 497 L617 506 L587 536 L574 554 L540 575 L522 573Z","label":[724,643],"bbox":[514,364,1000,823]}},"gu":{"강동구":{"r":"동남권","d":"M832 425 L841 426 L854 413 L882 401 L928 385 L956 367 L978 367 L985 364 L981 374 L997 423 L995 448 L1000 451 L1000 470 L996 471 L990 467 L982 471 L974 470 L959 474 L952 471 L929 505 L928 519 L919 530 L915 541 L910 541 L907 556 L847 522 L856 491 L845 484 L824 476 L830 464 L834 446 L832 425Z"},"송파구":{"r":"동남권","d":"M722 532 L736 536 L747 536 L798 524 L824 476 L845 484 L856 491 L847 522 L907 556 L907 560 L899 570 L896 581 L899 591 L909 597 L915 597 L921 594 L925 598 L941 602 L948 606 L940 636 L937 641 L925 644 L919 672 L912 678 L901 678 L894 687 L874 681 L875 692 L885 700 L879 704 L870 704 L861 699 L861 707 L854 712 L854 706 L850 696 L829 660 L830 657 L823 642 L814 633 L793 620 L740 603 L729 592 L721 544 L722 532Z"},"강남구":{"r":"동남권","d":"M697 519 L722 532 L721 544 L729 592 L740 603 L793 620 L806 627 L823 642 L830 657 L829 660 L854 706 L854 712 L843 721 L841 732 L833 728 L830 723 L816 720 L809 729 L797 731 L789 717 L773 703 L764 689 L763 681 L749 683 L739 689 L736 683 L730 682 L727 686 L711 689 L709 701 L690 701 L669 676 L661 651 L643 654 L611 569 L603 538 L590 523 L621 494 L633 490 L672 509 L674 504 L697 519Z"},"서초구":{"r":"동남권","d":"M590 523 L603 538 L611 569 L643 654 L661 651 L669 676 L690 701 L709 701 L711 689 L727 686 L730 682 L736 683 L739 689 L749 683 L763 681 L764 689 L773 703 L789 717 L792 723 L788 731 L789 738 L786 739 L783 747 L779 749 L773 760 L773 771 L763 776 L759 784 L741 781 L733 783 L734 788 L740 792 L739 797 L733 800 L731 812 L732 815 L721 818 L719 821 L700 818 L686 823 L681 817 L675 816 L673 808 L657 793 L648 791 L646 785 L653 774 L652 760 L648 753 L650 738 L645 733 L642 723 L645 716 L637 710 L624 732 L611 739 L601 742 L588 742 L574 720 L570 706 L557 706 L553 708 L554 721 L546 724 L535 733 L532 727 L534 711 L520 689 L518 678 L521 618 L526 607 L517 600 L515 595 L514 571 L520 566 L532 566 L536 569 L557 557 L576 542 L581 532 L590 523Z"},"관악구":{"r":"서남권","d":"M518 678 L520 689 L534 711 L532 727 L535 733 L521 738 L516 749 L505 757 L500 765 L493 765 L477 771 L476 781 L474 785 L465 786 L463 789 L450 789 L431 795 L424 795 L417 800 L414 796 L415 787 L408 778 L397 771 L397 764 L378 745 L376 738 L358 735 L357 723 L354 716 L356 712 L351 708 L343 690 L348 687 L351 677 L346 673 L346 665 L324 669 L322 666 L331 652 L337 652 L355 646 L364 639 L381 637 L389 622 L398 628 L406 628 L410 631 L422 631 L435 625 L452 634 L469 627 L468 635 L472 646 L469 657 L491 681 L518 678Z"},"동작구":{"r":"서남권","d":"M514 571 L515 595 L517 600 L526 607 L521 618 L518 678 L491 681 L469 657 L472 646 L468 635 L469 627 L452 634 L435 625 L422 631 L410 631 L406 628 L398 628 L389 622 L381 637 L364 639 L355 646 L337 652 L331 652 L353 618 L370 614 L384 569 L388 568 L385 559 L400 560 L423 555 L443 547 L460 561 L477 569 L514 571Z"},"영등포구":{"r":"서남권","d":"M298 456 L325 474 L338 481 L406 498 L434 526 L443 547 L423 555 L400 560 L385 559 L388 568 L384 569 L370 614 L353 618 L331 652 L324 650 L315 640 L308 617 L308 585 L300 572 L274 557 L276 531 L292 521 L295 515 L299 516 L303 507 L302 499 L288 468 L298 456Z"},"금천구":{"r":"서남권","d":"M322 666 L324 669 L346 665 L346 673 L351 677 L348 687 L343 690 L351 708 L356 712 L354 716 L357 723 L358 735 L376 738 L378 745 L392 757 L379 768 L373 776 L370 784 L366 788 L357 788 L344 807 L329 806 L329 800 L320 790 L319 774 L312 771 L313 763 L309 750 L305 752 L298 750 L297 742 L290 739 L290 729 L296 720 L275 689 L259 653 L272 648 L289 660 L297 669 L310 672 L320 671 L322 666Z"},"구로구":{"r":"서남권","d":"M143 582 L153 582 L171 600 L181 595 L180 590 L191 590 L192 583 L210 575 L217 579 L223 577 L227 587 L233 587 L235 591 L249 593 L256 591 L259 581 L271 564 L274 557 L300 572 L308 585 L308 617 L315 640 L324 650 L331 652 L320 671 L310 672 L297 669 L277 649 L272 648 L262 651 L268 644 L265 640 L258 642 L258 637 L246 626 L239 633 L230 638 L222 650 L216 652 L208 663 L196 661 L194 665 L193 685 L178 680 L169 682 L160 675 L154 679 L142 678 L137 680 L131 674 L130 655 L132 650 L140 644 L138 637 L118 627 L114 619 L115 613 L121 615 L129 611 L132 603 L135 601 L139 590 L138 584 L143 582Z"},"강서구":{"r":"서남권","d":"M222 382 L221 393 L223 397 L242 408 L298 456 L288 468 L290 476 L287 476 L277 463 L261 466 L253 463 L237 452 L232 473 L236 484 L237 517 L181 527 L166 497 L168 493 L163 481 L157 481 L155 474 L151 470 L148 481 L137 485 L119 485 L109 482 L106 477 L92 478 L83 485 L81 493 L71 499 L69 488 L72 482 L64 481 L64 475 L57 473 L52 467 L36 468 L25 460 L15 460 L0 439 L9 439 L11 435 L28 420 L28 414 L23 404 L31 405 L37 402 L42 395 L41 391 L43 385 L59 373 L68 374 L69 357 L74 356 L81 341 L86 339 L82 332 L82 327 L77 310 L80 302 L84 302 L85 293 L88 292 L97 295 L133 333 L148 341 L206 379 L222 382Z"},"양천구":{"r":"서남권","d":"M137 485 L148 481 L151 470 L155 474 L157 481 L163 481 L168 493 L166 497 L181 527 L237 517 L236 484 L232 473 L237 452 L253 463 L261 466 L277 463 L287 476 L292 476 L302 499 L303 507 L299 516 L295 515 L292 521 L276 531 L271 564 L259 581 L256 591 L249 593 L235 591 L233 587 L227 587 L223 577 L217 579 L210 575 L192 583 L191 590 L180 590 L181 595 L171 600 L153 582 L143 582 L141 575 L143 567 L139 558 L145 548 L144 538 L152 527 L149 518 L145 517 L136 502 L137 485Z"},"마포구":{"r":"서북권","d":"M330 375 L327 380 L334 386 L370 406 L384 410 L390 416 L387 423 L386 430 L411 441 L421 437 L459 434 L463 436 L470 430 L474 437 L470 440 L472 452 L476 457 L463 470 L459 481 L445 498 L431 502 L427 518 L406 498 L338 481 L325 474 L298 456 L242 408 L223 397 L221 393 L222 379 L236 376 L241 380 L246 374 L265 367 L268 358 L267 354 L276 337 L280 333 L327 378 L330 375Z"},"서대문구":{"r":"서북권","d":"M443 282 L449 286 L451 292 L449 304 L452 310 L459 311 L457 320 L462 336 L458 352 L465 358 L451 369 L489 420 L470 430 L463 436 L459 434 L421 437 L411 441 L386 430 L387 423 L390 416 L384 410 L370 406 L327 380 L353 348 L362 349 L361 356 L376 354 L380 344 L385 344 L390 341 L389 334 L392 327 L403 317 L420 310 L424 291 L430 291 L435 282 L443 282Z"},"은평구":{"r":"서북권","d":"M494 208 L488 215 L465 220 L458 229 L448 231 L447 241 L441 252 L445 269 L442 279 L443 282 L435 282 L430 291 L424 291 L420 310 L403 317 L392 327 L389 334 L390 341 L385 344 L380 344 L376 354 L361 356 L362 349 L353 348 L327 378 L280 333 L287 324 L292 324 L288 333 L292 340 L302 340 L307 338 L316 340 L322 336 L320 328 L327 321 L323 296 L328 294 L325 267 L331 249 L335 248 L340 240 L338 233 L344 227 L345 220 L338 208 L349 197 L347 189 L353 172 L341 166 L343 162 L356 171 L374 168 L392 155 L405 153 L411 149 L419 135 L436 128 L437 133 L445 140 L453 139 L459 147 L461 157 L467 160 L471 174 L477 176 L487 189 L487 196 L494 208Z"},"노원구":{"r":"동북권","d":"M815 243 L804 246 L800 251 L792 254 L775 246 L767 245 L733 259 L724 259 L718 263 L710 262 L691 245 L676 225 L661 211 L667 205 L669 194 L682 171 L693 183 L695 167 L692 152 L691 138 L679 97 L686 50 L683 43 L692 36 L709 38 L717 35 L728 21 L736 21 L747 15 L757 15 L763 22 L768 33 L789 37 L792 47 L783 60 L781 67 L790 86 L791 94 L787 106 L792 119 L791 126 L768 138 L784 140 L787 146 L782 155 L788 168 L796 170 L802 168 L820 171 L829 184 L830 199 L827 213 L813 225 L813 230 L809 237 L815 243Z"},"도봉구":{"r":"동북권","d":"M683 43 L686 50 L679 97 L691 138 L692 152 L695 167 L693 183 L682 171 L669 194 L667 205 L661 211 L654 203 L650 195 L644 192 L640 180 L620 163 L610 158 L599 158 L594 154 L592 148 L599 105 L606 95 L595 78 L590 67 L582 65 L583 43 L581 37 L583 20 L590 9 L596 9 L600 1 L608 0 L615 5 L621 6 L629 2 L636 26 L639 29 L648 28 L662 18 L671 27 L679 22 L683 43Z"},"강북구":{"r":"동북권","d":"M582 50 L582 65 L590 67 L595 78 L606 95 L599 105 L592 148 L594 154 L599 158 L610 158 L620 163 L640 180 L644 192 L650 195 L654 203 L676 225 L681 232 L674 238 L667 249 L650 268 L635 278 L634 268 L625 267 L615 272 L608 264 L587 256 L582 250 L580 242 L581 234 L562 228 L554 218 L548 215 L546 209 L541 209 L525 195 L529 184 L522 174 L526 167 L523 156 L513 140 L514 135 L526 127 L534 113 L545 110 L548 88 L542 66 L557 53 L570 49 L582 50Z"},"성북구":{"r":"동북권","d":"M502 211 L508 205 L525 195 L541 209 L546 209 L548 215 L554 218 L562 228 L581 234 L580 242 L582 250 L587 256 L608 264 L615 272 L625 267 L634 268 L635 278 L650 268 L667 249 L674 238 L681 232 L691 245 L710 262 L718 263 L724 259 L733 259 L733 285 L730 278 L726 278 L726 285 L710 290 L703 303 L699 301 L686 306 L682 302 L676 317 L667 317 L659 320 L655 332 L649 336 L631 359 L617 372 L614 369 L606 370 L601 360 L597 359 L583 365 L579 360 L576 345 L568 339 L564 329 L541 332 L530 328 L519 318 L518 308 L526 307 L533 302 L528 284 L531 274 L530 261 L521 255 L516 237 L512 232 L513 218 L506 219 L502 211Z"},"중랑구":{"r":"동북권","d":"M733 259 L767 245 L775 246 L792 254 L800 251 L804 246 L815 243 L828 243 L842 252 L843 270 L841 279 L845 283 L844 292 L834 306 L845 321 L843 324 L833 326 L826 338 L823 352 L804 354 L807 361 L807 371 L803 379 L803 385 L780 397 L750 390 L746 362 L732 340 L728 317 L736 297 L733 259Z"},"동대문구":{"r":"동북권","d":"M617 372 L631 359 L649 336 L655 332 L659 320 L667 317 L676 317 L682 302 L686 306 L699 301 L703 303 L710 290 L726 285 L726 278 L730 278 L736 297 L728 317 L732 340 L746 362 L750 390 L734 426 L701 418 L676 395 L663 387 L653 387 L640 395 L633 396 L618 391 L617 372Z"},"광진구":{"r":"동북권","d":"M750 390 L780 397 L803 385 L811 393 L804 426 L832 425 L834 446 L830 464 L798 524 L782 526 L763 534 L736 536 L722 532 L697 519 L738 428 L734 426 L750 390Z"},"성동구":{"r":"동북권","d":"M618 391 L633 396 L640 395 L653 387 L663 387 L676 395 L701 418 L738 428 L697 519 L674 504 L672 509 L633 490 L621 494 L612 501 L597 490 L584 488 L582 481 L585 462 L590 461 L602 446 L603 438 L609 434 L616 433 L618 423 L625 417 L626 411 L618 411 L618 391Z"},"용산구":{"r":"도심권","d":"M582 475 L582 481 L584 488 L597 490 L612 501 L581 532 L571 548 L536 569 L532 566 L520 566 L514 571 L477 569 L460 561 L443 547 L434 526 L427 518 L431 502 L445 498 L459 481 L463 470 L476 457 L472 452 L480 444 L506 447 L507 441 L515 446 L523 447 L527 445 L533 452 L539 452 L551 465 L558 457 L568 458 L572 455 L573 468 L579 475 L582 475Z"},"중구":{"r":"도심권","d":"M618 391 L618 411 L626 411 L625 417 L618 423 L616 433 L609 434 L603 438 L602 446 L590 461 L585 462 L582 475 L579 475 L573 468 L572 455 L568 458 L558 457 L551 465 L539 452 L533 452 L527 445 L523 447 L515 446 L507 441 L506 447 L480 444 L472 452 L470 440 L474 437 L470 430 L489 420 L482 408 L488 402 L497 399 L535 402 L566 397 L600 397 L611 391 L618 391Z"},"종로구":{"r":"도심권","d":"M494 208 L502 211 L506 219 L513 218 L512 232 L516 237 L521 255 L530 261 L531 274 L528 284 L533 302 L526 307 L518 308 L519 318 L530 328 L541 332 L564 329 L568 339 L576 345 L579 360 L583 365 L597 359 L601 360 L606 370 L614 369 L617 372 L618 391 L611 391 L600 397 L566 397 L535 402 L497 399 L488 402 L482 408 L451 369 L465 358 L458 352 L462 336 L457 320 L459 311 L452 310 L449 304 L451 292 L449 286 L442 279 L445 269 L441 252 L447 241 L448 231 L458 229 L465 220 L488 215 L494 208Z"}},"st":{"경복궁역":[494,370],"남영역":[488,476],"녹사평역":[525,494],"동대문역":[582,383],"동대문역사문화공원역":[578,401],"동대입구역":[570,421],"삼각지역":[492,495],"서울역":[485,438],"숙대입구역":[490,464],"시청역":[502,402],"약수역":[583,434],"용산역":[473,508],"을지로3가역":[535,399],"을지로입구역":[514,400],"이태원역":[543,495],"종로3가역":[538,386],"종로5가역":[561,385],"충무로역":[543,414],"한남역":[579,510],"혜화역":[561,351],"회현역":[505,422],"효창공원앞역":[465,480],"강변역":[783,493],"구의역":[763,487],"노원역":[708,127],"미아사거리역":[629,257],"상왕십리역":[627,404],"성수역":[691,464],"성신여대입구역":[598,318],"수유역":[618,183],"신설동역":[615,369],"쌍문역":[640,151],"아차산역":[771,441],"안암역":[627,339],"왕십리역":[646,414],"중랑역":[738,313],"창동역":[671,136],"청량리역":[671,357],"공덕역":[441,464],"구파발역":[363,187],"디지털미디어시티역":[321,370],"망원역":[342,430],"서대문역":[477,400],"신촌역":[406,432],"연신내역":[368,239],"이대역":[429,427],"합정역":[352,448],"홍대입구역":[375,427],"가산디지털단지역":[276,658],"구로디지털단지역":[321,643],"국회의사당역":[360,514],"금천구청역":[303,731],"낙성대역":[470,668],"노량진역":[416,558],"당산역":[324,494],"독산역":[293,701],"등촌역":[236,446],"문래역":[305,545],"발산역":[169,422],"사당역":[513,669],"상도역":[432,590],"서울대벤처타운역":[399,683],"서울대입구역":[444,655],"신대방삼거리역":[385,599],"신도림역":[297,572],"신림역":[389,646],"여의도역":[377,535],"영등포역":[337,551],"영등포구청역":[310,521],"영등포시장역":[330,530],"오류동역":[186,616],"오목교역":[259,525],"총신대입구역":[514,639],"화곡역":[176,473],"가락시장역":[839,620],"강남역":[624,604],"강남구청역":[656,547],"강동역":[873,491],"고덕역":[925,433],"고속터미널역":[569,585],"교대역":[590,621],"길동역":[891,485],"남부터미널역":[596,643],"논현역":[609,565],"대치역":[708,615],"둔촌동역":[882,515],"매봉역":[668,638],"명일역":[901,444],"문정역":[850,641],"방배역":[551,655],"삼성역":[707,572],"삼성중앙역":[684,560],"서초역":[575,623],"선릉역":[674,585],"선정릉역":[661,566],"수서역":[807,643],"신논현역":[618,584],"신사역":[605,549],"암사역":[862,447],"압구정역":[625,519],"역삼역":[644,597],"잠실새내역":[763,564],"천호역":[853,483],"학동역":[633,555]},"anchors":{"도심권":{"1":[[548,465]],"2":[[483,251],[483,376]],"3":[[521,470],[481,254],[521,358]]},"동북권":{"1":[[697,202]],"2":[[832,186],[832,311]],"3":[[663,206],[759,502],[655,366]]},"서북권":{"1":[[367,259]],"2":[[317,252],[317,377]],"3":[[372,368],[436,176],[364,264]]},"서남권":{"1":[[289,614]],"2":[[335,583],[155,627]],"3":[[381,611],[109,363],[445,755]]},"동남권":{"1":[[815,613]],"2":[[842,489],[842,614]],"3":[[725,610],[701,786],[557,674]]}}};
+const josa={'하트':'하트를','따봉':'따봉을','박수':'박수를'};
+const rank=a=>[...a].sort((x,y)=>y.count-x.count||y.done/y.base-x.done/x.base);
+const rs=r=>{const ps=people.filter(p=>p.r===r);const b=ps.reduce((s,p)=>s+p.base,0),d=ps.reduce((s,p)=>s+p.done,0);return{n:ps.length,rate:b?d/b:0,count:ps.reduce((s,p)=>s+p.count,0),mob:ps.filter(p=>p.mob).length}};
+const pct=x=>Math.round(x*100)+'%';const fmt=n=>n.toLocaleString('ko-KR');
+let FINAL=false,result=null,sending=false,people=[],total=0,TODAY=0,UPDATED=null,showAll=false,toastMsg='';
+const DAYKEY=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const SENTKEY='scc1203.sent';let SENT={};try{const o=JSON.parse(localStorage.getItem(SENTKEY)||'{}');if(o.d===DAYKEY())SENT=o.s||{}}catch(e){}
+const saveSent=()=>{try{localStorage.setItem(SENTKEY,JSON.stringify({d:DAYKEY(),s:SENT}))}catch(e){}};
+const CID=(()=>{try{let c=localStorage.getItem('scc1203.cid');if(!c){c=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('scc1203.cid',c)}return c}catch(e){return 'anon-'+Math.random().toString(36).slice(2)}})();
+const nmOf=id=>(people.find(p=>p.id===id)||{}).nm||'';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMEKEY='scc1203.cheerName';const getName=()=>{try{return localStorage.getItem(NAMEKEY)||''}catch(e){return ''}};const setName=v=>{try{localStorage.setItem(NAMEKEY,v)}catch(e){}};
+let MAXK=2,view='all',region='도심권',sheetFor=null,picked=0,done=false;
+
+function appbar(){return `<div class="appbar"><div class="row"><b>1203 챌린지</b><div class="chips">${FINAL?'<span class="chip d">종료</span><span class="chip">최종 결과</span>':`<span class="chip d">${dday()}</span>${UPDATED?`<span class="chip">${hhmm(UPDATED)} 기준</span>`:''}`}</div></div>
+<div class="tabs" role="tablist">${['전체',...REG].map(t=>`<button role="tab" data-tab="${t}" class="${(view==='all'&&t==='전체')||(view==='reg'&&t===region)?'on':''}">${t.replace('권','')}</button>`).join('')}</div></div>`}
+function dday(){const n=Math.round((Date.parse('2026-12-09T00:00:00+09:00')-Date.parse(DAYKEY()+'T00:00:00+09:00'))/864e5);return n>0?'D-'+n:n===0?'D-day':'집계 중'}
+function hhmm(iso){const d=new Date(Date.parse(iso)+9*36e5);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')}
+// ---- 3D 콩알이 ----
+const HAM=`<svg viewBox="0 0 50 80"><rect x="21" y="18" width="8" height="58" rx="4" fill="url(#wood)"/><rect x="4" y="4" width="42" height="20" rx="8" fill="url(#steel)"/><rect x="8" y="7" width="30" height="5" rx="2.5" fill="#fff" opacity=".55"/></svg>`;
+const FLAG=`<svg viewBox="0 0 40 100"><rect x="6" y="6" width="6" height="92" rx="3" fill="#efe9df"/><path d="M12 8 L38 20 L12 32 Z" fill="#ff5f52"/></svg>`;
+const STAIRS=`<svg viewBox="0 0 60 48"><ellipse cx="30" cy="47" rx="30" ry="2" fill="#000" opacity=".12"/><rect x="0" y="32" width="60" height="15" rx="2" fill="url(#stepFront)"/><rect x="0" y="29" width="60" height="5" rx="2.5" fill="url(#stepTop)"/><rect x="20" y="17" width="40" height="15" rx="2" fill="url(#stepFront)"/><rect x="20" y="14" width="40" height="5" rx="2.5" fill="url(#stepTop)"/><rect x="40" y="3" width="20" height="14" rx="2" fill="url(#stepFront)"/><rect x="40" y="0" width="20" height="5" rx="2.5" fill="url(#stepTop)"/><path class="crack" d="M47 1 l3 5 -2 4 4 5" fill="none" stroke="#5f6b78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const KONG={img:'kong3d_bodyR.png',ar:283/300,hx:88,hy:42,hit:115};
+const KFLAG={img:'kong3d_flagR.png',ar:300/278};
+const CHAIR={img:'kong3d_chairS.svg',ar:340/360,hx:78,hy:33,hit:120,chair:true,scale:1.26}; // 정측면 휠체어, 몸 크기를 기본 콩알이와 맞춤
+function castFor(n,mob,tot){ // 한쪽만 있으면 전부 그 타입, 섞이면 많은 쪽 2 + 나머지 1 (동률이면 이동약자 2)
+  if(!mob) return Array(n).fill(KONG); if(mob===tot) return Array(n).fill(CHAIR);
+  if(n===1) return [mob*2>=tot?CHAIR:KONG]; if(n===2) return [KONG,CHAIR];
+  return mob*2>=tot?[CHAIR,KONG,CHAIR]:[KONG,CHAIR,KONG];
+}
+function stateOf(s){return !s.n?'sleep':s.rate>=1?'hop':s.rate>=.7?'fast':s.rate>=.4?'mid':'sway'}
+function unit(c,st,h0,i,flags=true,fscale=1){
+  let h=h0*(c.scale||1);
+  const d=`animation-delay:${(i*0.17).toFixed(2)}s`, work=['sway','mid','fast'].includes(st), hop=st==='hop';
+  const fl=hop&&!c.chair&&flags; const img=fl?KFLAG.img:c.img, ar=fl?KFLAG.ar:c.ar; if(fl) h=h*fscale; const w=h*ar; // 깃발 컷은 깃발까지 들어가 몸이 작아 보여서 키움
+  const hw=.44*h, hh=hw*1.6, hx=c.hx*w/100, hy=c.hy*h/100;
+  const tool=work?`<span class="hammer" style="--hit:${c.hit}deg;left:${hx-hw/2}px;top:${hy-hh*.92}px;width:${hw}px;height:${hh}px;${d};transform:rotate(-40deg)">${HAM}</span>`
+    :(hop&&c.chair&&flags)?`<span class="hflag" style="left:${hx-.14*h}px;top:${hy-.66*h}px;width:${.28*h}px;height:${.7*h}px">${FLAG}</span>`:'';
+  const sw=.6*h0, sx=w-(c.chair?.06*h:.02*h);
+  const stairs=work?`<span class="stairs" style="left:${sx}px;width:${sw}px;height:${sw*.8}px;${d}">${STAIRS}</span><span class="chp" style="left:${sx+sw*.82}px;bottom:${sw*.78}px">${('<i style="'+d+'"></i>').repeat(4)}</span>`:'';
+  return `<span class="unit s-${st}${c.chair?' chair':''}" style="height:${h}px;width:${w}px;margin-right:${work?sw+.04*h0:.1*h0}px"><span class="bodyw" style="${d}"><img class="ch" src="${img}" alt="" style="${d}">${tool}</span>${stairs}</span>`;
+}
+function crew(r,h){const s=rs(r);const st=stateOf(s);const n=Math.max(1,Math.min(3,s.n));
+  const cast=s.n?castFor(n,s.mob,s.n):[KONG];
+  const pole=s.rate>=1?`<span class="flagpole" style="height:${h*1.1}px;width:${h*.42}px">${FLAG}</span>`:'';
+  return pole+cast.map((c,i)=>unit(c,st,h,i)).join('')}
+// ---- 지도 ----
+const VB=[-12,-12,1024,GEO.H+46];
+// 권역별 콩알이 발 위치(지도 좌표). 이름표는 마지막 콩알이 발밑에 붙는다. 도심·서북은 폭이 좁아 위아래로 세움
+const LAYOUT={
+ 1:{'동북권':[[650,285]],'서북권':[[335,410]],'도심권':[[505,470]],'서남권':[[300,650]],'동남권':[[730,625]]},
+ 2:{'동북권':[[610,250],[775,250]],'서북권':[[335,300],[335,440]],'도심권':[[505,365],[505,495]],'서남권':[[215,655],[385,655]],'동남권':[[640,625],[810,625]]}};
+const pctX=(x,vb)=>((x-vb[0])/vb[2]*100).toFixed(2)+'%', pctY=(y,vb)=>((y-vb[1])/vb[3]*100).toFixed(2)+'%';
+const lvOf=s=>!s.n?'off':s.rate>=1.25?'lv4':s.rate>=1?'lv3':s.rate>=.5?'lv2':'lv1';
+function blk(r,i,cls=''){const s=rs(r);return `<g class="blk ${cls} ${lvOf(s)}" data-go="${r}" tabindex="0" role="button" aria-label="${r} ${pct(s.rate)}" style="animation-delay:${.08+i*.07}s"><path class="side" d="${GEO.regions[r].d}" transform="translate(0,18)"/><path class="top" d="${GEO.regions[r].d}"/></g>`}
+const DEFS=`<defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#f0d0a6"/><stop offset=".55" stop-color="#d9a46c"/><stop offset="1" stop-color="#b9824d"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e9f0"/><stop offset=".5" stop-color="#a9b5c3"/><stop offset="1" stop-color="#7d8a9a"/></linearGradient><linearGradient id="stepFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d1da"/><stop offset="1" stop-color="#a3aeba"/></linearGradient><linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3b1f"/><stop offset=".6" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ffa53d"/></linearGradient><linearGradient id="stepTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#dfe4ea"/></linearGradient></defs>`;
+function sceneAll(){
+  const kh={1:54,2:46,3:39};
+  const ov=REG.map(r=>{ /* 2마리: 섞이면 기본1+휠체어1 / 1마리: 많은 쪽(반반이면 휠체어) */
+    const s=rs(r);const n=Math.max(1,Math.min(MAXK,s.n));const h=kh[n];const st=stateOf(s);
+    const cast=s.n?castFor(n,s.mob,s.n):[KONG]; const pos=LAYOUT[n][r];
+    const ks=pos.map(([x,y],i)=>{const c=cast[i];const pole=(s.rate>=1&&i===0)?`<span class="flagpole" style="height:${h*1.1}px;width:${h*.42}px">${FLAG}</span>`:'';
+      return `<span class="crew" style="left:${pctX(x,VB)};top:${pctY(y,VB)};z-index:${y}">${pole}${unit(c,st,h,i)}</span>`}).join('');
+    const xs=pos.map(p=>p[0]), ly=Math.max(...pos.map(p=>p[1]));
+    const lx=pos.length>1&&pos[0][1]===pos[1][1]?(xs[0]+xs[1])/2:xs[0];
+    return ks+`<button class="lab" data-go="${r}" style="left:${pctX(lx,VB)};top:${pctY(ly+6,VB)};transform:translate(-50%,0);z-index:2000">${r.replace('권','')}<span class="${s.rate>=1.25?'fire':s.rate>=1?'over':''}">${pct(s.rate)}</span></button>`}).join('');
+  return `<div class="scene">
+<div class="bubble">${FINAL?`최종 <em>${fmt(total)}곳</em> 뿌셨어요!`:`1,203곳까지 <em>${fmt(Math.max(0,1203-total))}곳!</em>`}</div>
+<div class="map" style="left:-3%;width:106%;top:104px;aspect-ratio:${VB[2]}/${VB[3]}"><svg viewBox="${VB.join(' ')}" aria-label="서울 5권역 지도">${DEFS}${REG.map((r,i)=>blk(r,i)).join('')}</svg>
+<div class="ov">${ov}</div></div>
+<div class="hint">내려서 현황 보기<i aria-hidden="true">↓</i></div></div>`}
+function sceneReg(){const ps=people.filter(p=>p.r===region);const sts=[...new Set(ps.map(p=>p.st))].filter(st=>GEO.st[st]);
+  // 장면 폭에 맞춘 확대 지도: 권역을 가운데 두고 화면 비율대로 viewBox를 넓혀 주변 권역이 회색으로 깔리게
+  const W=document.getElementById('scroll').clientWidth||384, Hh=372, [x0,y0,x1,y1]=GEO.regions[region].bbox;
+  const pad=36, bw=(x1-x0)+pad*2, bh=(y1-y0)+pad*2+18, cx=(x0+x1)/2, cy=(y0+y1)/2+9;
+  const k=Math.max(bw/W, bh/Hh); const vw=W*k, vh=Hh*k; const vb=[cx-vw/2, cy-vh/2, vw, vh];
+  const px=(x,y)=>[(x-vb[0])/k,(y-vb[1])/k];
+  // 이름표 겹침 피하기: 아래 → 위 → 오른쪽 → 왼쪽 순으로 빈 자리
+  const boxes=[], pins=[];
+  sts.forEach((st,i)=>{const q=ps.filter(p=>p.st===st);const rate=q.reduce((a,p)=>a+p.done,0)/q.reduce((a,p)=>a+p.base,0);
+    const label=`${st.replace('역','')} · ${q.length}명`;
+    const [x,y]=px(...GEO.st[st]); const tw=label.length*10.5+14, th=22;
+    const cand={b:[x-tw/2,y+6],t:[x-tw/2,y-22-th],r:[x+10,y-th/2-6],l:[x-10-tw,y-th/2-6]};
+    const ov=([lx,ly])=>boxes.reduce((s,[bx,by,bw2,bh2])=>s+Math.max(0,Math.min(lx+tw,bx+bw2)-Math.max(lx,bx))*Math.max(0,Math.min(ly+th,by+bh2)-Math.max(ly,by)),0)+(lx<4||lx+tw>W-4?500:0);
+    let best='b',bv=1e9; for(const k2 of ['b','t','r','l']){const v=ov(cand[k2]);if(v<bv){bv=v;best=k2}if(v===0)break}
+    const [lx,ly]=cand[best]; boxes.push([lx,ly,tw,th],[x-9,y-20,18,20]);
+    pins.push(`<span class="dot2 ${rate>=1?'done':''}" style="left:${x}px;top:${y}px;animation-delay:${.15+i*.05}s"></span><span class="tag2b" style="left:${lx}px;top:${ly}px;animation-delay:${.2+i*.05}s">${st.replace('역','')} <small>· ${q.length}명</small></span>`)});
+  const gul=Object.values(GEO.gu).filter(g=>g.r===region).map(g=>`<path class="gul" d="${g.d}"/>`).join('');
+  return `<div class="scene">
+<div class="map reg" style="left:0;width:${W}px;top:84px;height:${Hh}px"><svg viewBox="${vb.join(' ')}" style="overflow:hidden" aria-label="${region} 지도">${DEFS}
+${REG.filter(r=>r!==region).map(r=>`<g class="ctx"><path class="side" d="${GEO.regions[r].d}" transform="translate(0,18)"/><path class="top" d="${GEO.regions[r].d}"/></g>`).join('')}
+${blk(region,0)}${gul}</svg><div class="ov">${pins.join('')}</div></div>
+<div class="bubble">${region} <em>${pct(rs(region).rate)}</em> 뿌셨어요</div>
+<div class="hint">내려서 명단 보기<i aria-hidden="true">↓</i></div></div>`}
+function gaugeCard(){const left=1203-total;return `<section class="card"><h3>${FINAL?'1203 챌린지 최종 결과':'1,203곳 함께 뿌수기'}</h3>
+<div class="big"><b>${fmt(total)}</b><span>/ 1,203곳</span></div>
+<div class="gauge"><i style="width:${Math.min(100,total/1203*100)}%"></i></div>
+<div class="gline">${FINAL?`7일 동안 함께 <b>${fmt(total)}곳</b>을 뿌셨어요 · 목표의 ${pct(total/1203)}`:left>0?`목표까지 <b>${fmt(left)}곳</b> 남았어요 · ${pct(total/1203)}`:`목표 달성! <b>${fmt(-left)}곳</b> 더 뿌셨어요`}</div>
+<div class="meta3"><div><small>참여자</small><b>${people.length}명</b></div><div><small>합산 정복</small><b>${fmt(total)}곳</b></div><div><small>${FINAL?'최다 정복':'오늘'}</small><b>${FINAL?((rank(people)[0]||{count:0}).count+'곳'):'+'+fmt(TODAY)+'곳'}</b></div></div>
+${FINAL?'':'<p class="fresh">5분마다 새로 고쳐져요 · 정보 등록 후 반영까지 10분쯤 걸려요</p>'}</section>`}
+function pstate(p){const r=p.done/p.base;return r>=1?'hop':r>=.7?'fast':r>=.4?'mid':'sway'} // 목표 달성 = 깃발 쥐고 폴짝
+function kava(p,i){const st=pstate(p);
+  return `<span class="kava">${unit(p.mob?CHAIR:KONG,st,44,i%3,true,1.3)}${i<3?`<span class="medal m${i+1}">${i+1}</span>`:''}</span>`}
+function row(p,i,anim){const r=p.done/p.base;const main=Math.min(r,1)*100;
+return `<div class="row ${anim?'k':''}">${anim?kava(p,i):`<span class="ava3"><img src="${p.mob?CHAIR.img:KONG.img}" alt="">${i<3?`<span class="medal m${i+1}">${i+1}</span>`:''}</span>`}
+<div class="who"><div class="nm">${i>=3?`<span class="rk">${i+1}</span>`:''}${esc(p.nm)}<span class="st">${esc(p.st)}</span>${r>=1?`<span class="tag2 o">초과달성 ${pct(r)}</span>`:''}${p.extra?`<span class="tag2">추가 ${p.extra}</span>`:''}</div>
+<div class="mini"><span class="gauge"><i style="width:${main}%"></i>${r>1?`<i class="o" style="width:${((r-1)/r*100).toFixed(1)}%"></i>`:''}</span><small>${p.done}/${p.base}곳 · ${pct(r)}</small></div>
+${FINAL?'':(SENT[p.id]||0)>=3?`<button class="cheer sent" data-cheer="${p.id}">✓ 오늘 응원 완료</button>`:`<button class="cheer" data-cheer="${p.id}">🩷 응원하기</button>`}</div>
+<div class="cnt"><b>${p.count}</b><small>정복</small></div></div>`}
+function allView(){return sceneAll()+`<div class="cards">${gaugeCard()}
+<section class="card"><h3>전체 랭킹</h3><p style="margin:0 0 4px;color:var(--muted);font-size:13px">퀘스트 + 추가로 정복한 서울 장소 수</p>${rank(people).slice(0,showAll?999:10).map((p,i)=>row(p,i,false)).join('')}${people.length>10?`<button class="more" data-more>${showAll?'접기':people.length+'명 모두 보기'}</button>`:''}</section></div>`}
+function regView(){const ps=rank(people.filter(p=>p.r===region));const s=rs(region);
+return sceneReg()+`<div class="cards"><section class="card"><button class="back" data-tab="전체">‹ 전체로</button>
+<h3 style="margin-top:10px">${region} 달성률</h3><div class="big"><b>${pct(s.rate)}</b><span>${s.n}명 · ${fmt(s.count)}곳 정복</span></div>
+<div class="gauge"><i style="width:${Math.min(100,s.rate*100)}%"></i></div><div class="gline">처음 받은 퀘스트 기준, 100%를 넘으면 초과달성이에요</div></section>
+<section class="card"><h3>${region} 참여자 ${ps.length}명</h3><p style="margin:0 0 4px;color:var(--muted);font-size:13px">휠체어 콩알이 = 이동약자 참여자 · 움직임은 각자 달성률</p>${ps.map((p,i)=>row(p,i,true)).join('')}</section>
+${FINAL?'':'<a class="cta" href="https://tally.so/r/8NQAK5" target="_blank" rel="noopener">더 뿌시고 싶다면? 추가 퀘스트 받기</a>'}</div>`}
+const EMO=[['🩷','하트'],['👍','따봉'],['👏','박수']];
+function overlay(){
+  const hr=new Date(Date.now()+9*36e5).getUTCHours(), quiet=hr>=21||hr<8;
+  if(toastMsg) return `<div class="toast" role="status">${toastMsg}</div>`;
+  if(result==='done') return `<div class="done" role="status"><div><div class="env"><span class="emo-fly">${EMO[picked][0]}</span></div><b>응원이 전달됐어요</b><p>${esc(nmOf(sheetFor))}님 앱으로 알림이 가요</p>${quiet?'<p class="qh">밤 9시~아침 8시에 보낸 응원은 아침 8시에 도착해요</p>':''}</div></div>`;
+  if(result==='capped') return `<div class="done" role="status"><div><div class="big2">🎉</div><b>${esc(nmOf(sheetFor))}님은 오늘 응원을 가득 받았어요</b><p>한 사람이 하루에 받을 수 있는 응원은 10번까지예요.<br>내일 다시 보내 주세요!</p><button class="go" data-close style="margin-top:16px;width:auto;padding:12px 28px">확인</button></div></div>`;
+  if(!sheetFor) return '';
+  const left=3-(SENT[sheetFor]||0);
+  if(left<=0) return `<div class="dim" data-close></div><div class="sheet" role="dialog" aria-label="응원하기"><h4>오늘은 응원을 다 보냈어요</h4><p>${esc(nmOf(sheetFor))}님에게는 하루 3번까지 보낼 수 있어요. 내일 다시 응원해 주세요!</p><button class="go" data-close>확인</button></div>`;
+  return `<div class="dim" data-close></div><div class="sheet" role="dialog" aria-label="응원하기"><h4>${esc(nmOf(sheetFor))}님 응원하기</h4><p>고른 응원이 앱 알림으로 가요 ·<span class="left">오늘 ${left}번 더</span></p>
+<div class="emo">${EMO.map(([e,t],i)=>`<button data-emo="${i}" aria-pressed="${picked===i}"><span>${e}</span><small>${t}</small></button>`).join('')}</div>
+<label for="cheerName">내 이름 (선택)</label><input id="cheerName" placeholder="비우면 '동료 크러셔'로 보내요" maxlength="12" value="${getName().replace(/"/g,'&quot;')}">
+<button class="go" data-send ${sending?'disabled':''}>${sending?'보내는 중…':'응원 보내기'}</button></div>`}
+function render(keep){const sc=document.getElementById('scroll');const y=sc.scrollTop;
+if(!UPDATED){sc.innerHTML=`<div class="load">${LOADERR?'현황을 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.':'현황을 불러오는 중…'}</div>`;return}
+sc.innerHTML=appbar()+(view==='all'?allView():regView())+'<div class="foot">계단뿌셔클럽 · 1203 챌린지</div>';if(keep)sc.scrollTop=y;
+document.getElementById('overlay').innerHTML=overlay()}
+function renderOverlay(){document.getElementById('overlay').innerHTML=overlay()}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-close],[data-go]');if(!t)return;
+ if(t.dataset.tab){if(t.dataset.tab==='전체')view='all';else{view='reg';region=t.dataset.tab}render();document.getElementById('scroll').scrollTop=0}
+ else if(t.dataset.go){view='reg';region=t.dataset.go;render();document.getElementById('scroll').scrollTop=0}
+ else if('more' in t.dataset){showAll=!showAll;render(true)}
+ else if(t.dataset.cheer){sheetFor=t.dataset.cheer;result=null;renderOverlay()}
+ else if(t.dataset.emo){picked=+t.dataset.emo;document.querySelectorAll('.emo button').forEach((b,i)=>b.setAttribute('aria-pressed',i===picked))}
+ else if('close' in t.dataset){sheetFor=null;result=null;renderOverlay()}
+ else if('send' in t.dataset){if(sending)return;const inp=document.getElementById('cheerName');const nm=(inp&&inp.value||'').trim();setName(nm);sending=true;renderOverlay();sendCheer(sheetFor,picked,nm)}});
+async function sendCheer(to,emo,nm){let r=null;
+ try{const res=await fetch(API+'?action=cheer',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({to,emo,name:nm,cid:CID})});r=await res.json()}catch(e){}
+ sending=false;
+ if(!r||(!r.ok&&!['capped','limit'].includes(r.err))){sheetFor=null;renderOverlay();toast(r&&r.err==='closed'?'챌린지가 끝나 응원을 보낼 수 없어요':'응원을 보내지 못했어요. 잠시 후 다시 해 주세요');return}
+ if(r.err==='limit'){SENT[to]=3;saveSent();renderOverlay();render(true);return}
+ if(r.err==='capped'){result='capped';renderOverlay();return}
+ SENT[to]=3-(r.left??0);saveSent();result='done';renderOverlay();render(true);
+ setTimeout(()=>{if(result==='done'){result=null;sheetFor=null;renderOverlay()}},2400)}
+function toast(m){toastMsg=m;renderOverlay();setTimeout(()=>{toastMsg='';renderOverlay()},2600)}
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();view='reg';region=g.dataset.go;render()}});
+const API='https://script.google.com/macros/s/AKfycbymeBaBkZf2Kd4KZI0r6NMf6B3gVhql6yPuejHnHWr99i3hZtK6RiuEA1b5cMUOWCHzUQ/exec';let LOADERR=false;
+async function load(){try{const res=await fetch(API+'?action=board',{cache:'no-store'});const b=await res.json();if(!b||!b.people)throw 0;
+  people=b.people;total=b.total||0;TODAY=b.today||0;UPDATED=b.updatedAt;FINAL=!!b.final;LOADERR=false;
+  if(!sheetFor&&!result)render(true)}catch(e){if(!UPDATED){LOADERR=true;render()}}}
+render();load();setInterval(()=>{if(!document.hidden)load()},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&UPDATED&&Date.now()-Date.parse(UPDATED)>6*60*1000)load()});
+</script>
+</body></html>
